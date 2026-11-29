@@ -1,0 +1,23 @@
+<header class="nav">
+  <a class="brand" routerLink="/">Threadline <small>(Angular)</small></a>
+  <nav>
+    @if (auth.isLoggedIn()) {
+      @if (auth.isCustomer()) {
+        <a routerLink="/shop" routerLinkActive="active">Shop</a>
+        <a routerLink="/cart" routerLinkActive="active">Bag ({{ cart.count() }})</a>
+      }
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+      }
+      <span class="muted">{{ auth.user()?.username }}</span>
+      <button class="btn ghost" (click)="logout()">Sign out</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Sign in</a>
+      <a routerLink="/register" routerLinkActive="active">Register</a>
+    }
+  </nav>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
